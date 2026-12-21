@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "owner": "@miorin/dsh-composer-scroll-contain",
+  "items": [
+    {
+      "id": "enabled",
+      "control": "switch",
+      "title": {
+        "de": "Scrollen bleibt im Eingabefeld",
+        "en": "Keep scrolling in the message field",
+        "es": "Desplazamiento dentro del campo de mensaje",
+        "fr": "Défilement limité au champ de message",
+        "ja": "入力欄のスクロールを外に伝えない",
+        "pt": "Rolagem dentro do campo de mensagem",
+        "ru": "Прокрутка в пределах поля ввода",
+        "zh": "输入框滚动不外溢"
+      },
+      "options": [
+        {
+          "id": "on",
+          "label": {
+            "de": "Ein",
+            "en": "On",
+            "es": "Activado",
+            "fr": "Activé",
+            "ja": "オン",
+            "pt": "Ativado",
+            "ru": "Вкл.",
+            "zh": "开启"
+          },
+          "target": { "enabled": true }
+        },
+        {
+          "id": "off",
+          "label": {
+            "de": "Aus",
+            "en": "Off",
+            "es": "Desactivado",
+            "fr": "Désactivé",
+            "ja": "オフ",
+            "pt": "Desativado",
+            "ru": "Выкл.",
+            "zh": "关闭"
+          },
+          "target": { "enabled": false }
+        }
+      ]
+    }
+  ]
+}
