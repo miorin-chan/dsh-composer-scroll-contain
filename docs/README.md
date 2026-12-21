@@ -9,7 +9,7 @@
 
 - **滚轮和触控板**：DSH 的 `InputBar` 在草稿滚动区监听 `wheel`。
   草稿到达边缘后，它把滚动量直接加到 `[data-conversation-scroll]`。
-  这段逻辑是 `@deepseek-ai/dsh-client-ui-conversation` 0.3.0-rc.4 的 `installDraftWheel`，
+  这段逻辑位于当前 `@deepseek-ai/dsh-client-ui-conversation` 的 `installDraftWheel`，
   位于 `src/client/input/editor/view-binding.ts`。
   它由脚本完成，单靠 CSS 的 `overscroll-behavior` 拦不住。
 - **触屏**：浏览器原生的滚动链把手势交给外层滚动区。
