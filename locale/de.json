@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Scrollen bleibt im Eingabefeld",
+    "description": "Beim Scrollen eines langen Entwurfs ist an der ersten oder letzten Zeile Schluss; die Unterhaltung bleibt an ihrer Position."
+  }
+}

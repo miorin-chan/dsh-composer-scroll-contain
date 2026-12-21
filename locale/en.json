@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Keep scrolling in the message field",
+    "description": "Scrolling a long draft stops at its first or last line and leaves the conversation where it is."
+  }
+}

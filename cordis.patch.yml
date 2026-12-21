@@ -1,0 +1,5 @@
+# Activates the bundle. The Host half is inert; the Client half ships through
+# package.json `dsh.client` and carries Keep scrolling in the message field.
+- insert:
+    - id: dsh-composer-scroll-contain
+      name: '@miorin/dsh-composer-scroll-contain'

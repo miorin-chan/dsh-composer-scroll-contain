@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Défilement limité au champ de message",
+    "description": "Le défilement d’un long brouillon s’arrête à la première ou à la dernière ligne, sans déplacer la conversation."
+  }
+}
