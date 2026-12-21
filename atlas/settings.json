@@ -5,6 +5,7 @@
     {
       "id": "enabled",
       "control": "switch",
+      "group": "@miorin/dsh-atlas-profile#input",
       "title": {
         "de": "Scrollen bleibt im Eingabefeld",
         "en": "Keep scrolling in the message field",
