@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "输入框滚动不外溢",
-    "description": "滚动较长的草稿时，到首行或末行即停，不再带动外面的聊天页面。"
+    "description": "滚动较长的草稿时，到首行或末行即停，不再带动外面的聊天页面。",
+    "detail": "docs/DETAIL.zh.md"
   }
 }

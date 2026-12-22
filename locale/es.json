@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Desplazamiento dentro del campo de mensaje",
-    "description": "Al desplazarte por un borrador largo, el movimiento se detiene en la primera o la última línea y la conversación no se mueve."
+    "description": "Al desplazarse por un borrador largo, el movimiento se detiene en la primera o la última línea y la conversación no se mueve."
   }
 }
