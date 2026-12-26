@@ -1,6 +1,6 @@
 {
   "name": "@miorin/dsh-composer-scroll-contain",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "license": "MIT",
   "description": "Scrolling a long draft stops at its first or last line and leaves the conversation where it is.",
   "type": "module",
