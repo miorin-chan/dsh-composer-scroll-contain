@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
-import vm from 'node:vm'
+import { createTestContext, loadClientBundle } from '@miorin/dsh-plugin-test-kit'
 
 /** A draft scrollport that records what the plugin installs on it. */
 function fakeScroller() {
@@ -37,22 +36,36 @@ function mount(scroller) {
     observe(box) { this.boxes.push(box) }
     disconnect() { this.boxes = [] }
   }
-  let render, unmount
+  let unmount
   const react = {
     createElement: () => null,
     useRef: () => anchor,
     useEffect(run) { unmount = run() },
   }
-  const slots = {
-    inject(name, install) { assert.equal(name, 'conversation.input.overlay'); install() },
-    register(options, component) { assert.equal(options.id, 'dsh-composer-scroll-contain'); render = component },
+  const ctx = createTestContext()
+  const prevResizeObserver = Object.getOwnPropertyDescriptor(globalThis, 'ResizeObserver')
+  Object.defineProperty(globalThis, 'ResizeObserver', { value: ResizeObserver, configurable: true, writable: true })
+  try {
+    const bundle = loadClientBundle(new URL('../client.js', import.meta.url), {
+      expectedId: '@miorin/dsh-composer-scroll-contain',
+      react,
+    })
+    bundle.plugin.apply(ctx)
+    const entry = ctx.slots.require('conversation.input.overlay')
+    assert.equal(entry.options.id, 'dsh-composer-scroll-contain')
+    entry.component({})
+    return {
+      observers,
+      unmount,
+      dispose() {
+        ctx.disposeSync()
+        ctx.assertClean()
+      },
+    }
+  } finally {
+    if (prevResizeObserver) Object.defineProperty(globalThis, 'ResizeObserver', prevResizeObserver)
+    else Reflect.deleteProperty(globalThis, 'ResizeObserver')
   }
-  vm.runInNewContext(readFileSync(new URL('../client.js', import.meta.url), 'utf8'), {
-    window: { __ModuleLoader__: { load: ({ factory }) => factory(() => react).apply({ slots }) } },
-    ResizeObserver,
-  })
-  render({})
-  return { observers, unmount }
 }
 
 /** Whether the wheel event is kept from DSH's forwarding listener. */
@@ -78,12 +91,13 @@ test('contains wheel and touch only while the draft overflows', () => {
 test('restores native scrolling on unload', () => {
   const scroller = fakeScroller()
   scroller.scrollHeight = 900
-  const { observers: [observer], unmount } = mount(scroller)
+  const { observers: [observer], unmount, dispose } = mount(scroller)
   observer.resize()
   unmount()
   assert.equal(scroller.listeners.size, 0)
   assert.equal(observer.boxes.length, 0)
   assert.equal(scroller.style.overscrollBehaviorY, '')
+  dispose()
 })
 
 test('leaves DSH as shipped when the draft scrollport is missing', () => {
