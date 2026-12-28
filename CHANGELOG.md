@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2 — 2026-12-28
+
+- Minify the client bundle and update the minimum supported DSH release to the release candidate.
+
 ## 0.1.1 — 2026-12-26
 
 - Support the DSH 0.4.0 release line.
