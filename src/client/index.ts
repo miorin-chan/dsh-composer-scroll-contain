@@ -17,9 +17,10 @@ import type {} from '@deepseek-ai/dsh-client-ui-slots'
 import { createElement, useEffect, useRef } from 'react'
 
 const slot = 'conversation.input.overlay'
-export const inject = ['slots']
+export const inject = ['slots'] satisfies (keyof Context)[]
+type PluginContext = Pick<Context, (typeof inject)[number]>
 
-export function apply(ctx: Context) {
+export function apply(ctx: PluginContext) {
   ctx.slots.inject(slot, () => ctx.slots.register({ name: slot, id: 'dsh-composer-scroll-contain' }, ScrollContainment))
 }
 
